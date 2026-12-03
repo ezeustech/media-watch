@@ -1,0 +1,40 @@
+name: Verify Windows build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Restore verified dependencies and build
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          .\Restore-Dependencies.ps1
+          .\Build-Desktop.ps1 -SdkRoot .\vendor\webview2 -OutputFolder .
+      - name: Test monitoring and encrypted configuration
+        shell: powershell
+        run: |
+          .\runtime\python\python.exe .\test_extended.py
+          if ($LASTEXITCODE -ne 0) { throw 'Monitor tests failed' }
+          .\runtime\python\python.exe .\test_configuration.py
+          if ($LASTEXITCODE -ne 0) { throw 'Configuration tests failed' }
+      - name: Package safe defaults
+        shell: powershell
+        run: .\Build-Release.ps1 -SkipBuild
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: media-watch-windows
+          path: |
+            dist/MediaWatch-*-win-x64.zip
+            dist/MediaWatch-*-source.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error

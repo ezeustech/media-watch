@@ -1,0 +1,12 @@
+state/
+dist/
+runtime/
+vendor/
+__pycache__/
+*.exe
+*.dll
+*.ico
+*.log
+*.bin
+*.zip
+*.nupkg

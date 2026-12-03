@@ -1,0 +1,23 @@
+MEDIA WATCH 2.1.0
+
+1. Extract the entire ZIP into a writable folder.
+2. Open MediaWatch.exe. Keep all support files and runtime folders beside it.
+3. Open Settings > Connections and setup, enable your services, and save their
+   base URLs and credentials. Use Test saved connection to check each one.
+4. Choose media folders, drives and optional FFmpeg/FFprobe paths in Settings.
+
+Requires Windows 10/11 x64, .NET Framework 4.8, and Microsoft Edge WebView2.
+Python is included. No Python installation, terminal command or admin approval
+is required to open the dashboard. No media servers or download clients are
+installed by Media Watch. Storage protection is OFF until you enable it.
+
+Settings and credentials stay under state. Credentials are encrypted for your
+Windows account. Moving to another account or PC requires re-entering them.
+Do not publish or share the state folder.
+
+Closing the desktop window leaves monitoring running. It listens only on this
+PC at http://127.0.0.1:8787/. Framewell Gaming Mode pauses background work when
+the apps are linked. See README.md for stopping, updating and configuration.
+
+Unsigned early-stage software, developed with substantial AI assistance.
+See AI_TRANSPARENCY.md and SECURITY.md for testing and practical limitations.

@@ -1,0 +1,11 @@
+{
+  "ffmpeg": "",
+  "ffprobe": "",
+  "gamingState": "",
+  "drives": [],
+  "mediaRoots": [],
+  "reserveGB": 20,
+  "criticalGB": 10,
+  "storageGuard": false,
+  "pollSeconds": 60
+}

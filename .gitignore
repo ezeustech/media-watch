@@ -10,3 +10,4 @@ __pycache__/
 *.bin
 *.zip
 *.nupkg
+MediaWatch.exe.config

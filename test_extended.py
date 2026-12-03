@@ -203,6 +203,14 @@ class SubtitleRegressionTests(IsolatedState):
 
 
 class StateRegressionTests(IsolatedState):
+    def test_jellyfin_auth_includes_client_identity_and_quotes_token(self):
+        with patch.object(m,'service',return_value=('http://127.0.0.1:8096',{'apiKey':'example"token'})),patch.object(m,'request') as request:
+            m.jelly('Sessions')
+        url,headers=request.call_args.args
+        self.assertEqual(url,'http://127.0.0.1:8096/Sessions')
+        self.assertIn('Client="Media Watch"',headers['Authorization'])
+        self.assertIn('DeviceId="media-watch"',headers['Authorization'])
+        self.assertTrue(headers['Authorization'].endswith('Token='+json.dumps('example"token')))
     def test_gaming_state_parse_failure_pauses_work(self):
         home=m.DATA/'framewell'
         (home/'state').mkdir(parents=True)
@@ -226,7 +234,8 @@ class PreferenceRegressionTests(IsolatedState):
     def test_valid_partial_preference_preserves_other_fields(self):
         result = m.validate_preferences({'reserveGB': 40, 'criticalGB': 12})
         self.assertEqual(result['reserveGB'], 40)
-        self.assertEqual(result['mediaRoots'], [self.tmp.name])
+        self.assertEqual(len(result['mediaRoots']), 1)
+        self.assertTrue(pathlib.Path(result['mediaRoots'][0]).samefile(self.tmp.name))
         self.assertEqual(result['density'], m.preferences['density'])
 
     def test_rejects_unknown_fields_and_non_object(self):

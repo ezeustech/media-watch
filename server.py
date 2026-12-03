@@ -140,7 +140,8 @@ def qb_locked(route,body=None):
 def jelly(route):
     base,auth=service('Jellyfin')
     if not auth.get('apiKey'):raise ValueError('Enter a Jellyfin API key in Settings')
-    return request(base+'/'+route,{'X-Emby-Token':auth['apiKey']})
+    identity='MediaBrowser Client="Media Watch", Device="Server", DeviceId="media-watch", Version="2.1.0", Token='+json.dumps(auth['apiKey'])
+    return request(base+'/'+route,{'Authorization':identity})
 
 def storage_projection(free,remaining,reserve):
     return {'free':free,'remaining':remaining,'reserve':reserve,'projectedFree':free-remaining,'overBudget':max(0,remaining+reserve-free)}
